@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sure Plug</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f5f5f5; }
+    .logo { font-size:40px; font-weight:bold; color:#ff9900; text-align:center; margin-bottom:20px; }
+    .container { max-width: 700px; margin:50px auto; background:white; padding:30px; border-radius:15px; box-shadow:0 0 20px rgba(0,0,0,0.1); }
+    .game-card { border:1px solid #ddd; border-radius:10px; padding:20px; margin:10px 0; text-align:center; cursor:pointer; background:#fff; }
+    .game-card:hover { background:#fff3e0; }
+    .product-img { width:100%; max-height:200px; object-fit:contain; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div class="logo">SURE PLUG ⚡</div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input id="li_user" class="form-control mb-2" placeholder="Username">
+      <input id="li_pass" type="password" class="form-control mb-2" placeholder="Password">
+      <button id="loginBtn" class="btn btn-warning w-100 mb-2">Login</button>
+      <p class="mt-2">No account? <a href="#" id="gotoSignup">Sign up</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" style="display:none;">
+      <h2>Sign Up</h2>
+      <input id="su_user" class="form-control mb-2" placeholder="Username">
+      <input id="su_pass" type="password" class="form-control mb-2" placeholder="Password">
+      <button id="signupBtn" class="btn btn-warning w-100 mb-2">Sign Up</button>
+      <p class="mt-2">Already have an account? <a href="#" id="gotoLogin">Login</a></p>
+    </div>
+
+    <!-- Game Selection -->
+    <div id="gameSelection" style="display:none;">
+      <h2 class="text-center mb-4">Select Game</h2>
+      <div class="game-card" id="codmCard">Call of Duty Mobile (CP)</div>
+      <div class="game-card" id="bloodstrikeCard">Bloodstrike (Gold)</div>
+    </div>
+
+    <!-- CODM Page -->
+    <div id="codmPage" style="display:none;">
+      <button class="btn btn-secondary mb-3" id="backToGames1">&larr; Back</button>
+      <h2 class="text-center">Buy CP</h2>
+      <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIcc0aEpbCA_Oq9iEopnfwlFKK5IoZV7Nqhw&s" alt="CP">
+      <h3>Enter CODM Player ID</h3>
+      <input id="cpPlayerID" class="form-control mb-2" placeholder="Player ID">
+      <h3>Select CP Package</h3>
+      <select id="cpSelect" class="form-select mb-3"></select>
+      <h3>Payment Method</h3>
+      <div class="p-3 mb-3 border rounded bg-light">
+        <p><b>Bank Transfer</b></p>
+        <p><b>Bank:</b> Palmpay</p>
+        <p><b>Account Number:</b> 9153764600</p>
+        <p><b>Account Name:</b> Adekunle Solomon</p>
+      </div>
+      <button id="placeOrderCP" class="btn btn-success w-100 mb-2">Place Order</button>
+      <button id="iPaidCP" class="btn btn-info w-100 mb-2">I Have Paid</button>
+      <input type="file" id="proofUploadCP" class="form-control mb-2">
+      <p id="orderStatusCP" class="mt-3 text-success fw-bold"></p>
+    </div>
+
+    <!-- Bloodstrike Page -->
+    <div id="bloodstrikePage" style="display:none;">
+      <button class="btn btn-secondary mb-3" id="backToGames2">&larr; Back</button>
+      <h2 class="text-center">Bloodstrike Gold</h2>
+      <img class="product-img" src="https://cdn.moogold.com/2023/11/blood-strike.jpg" alt="Bloodstrike Gold">
+      <h3>Enter Bloodstrike UID</h3>
+      <input id="bsUID" class="form-control mb-2" placeholder="Bloodstrike UID">
+      <h3>Select Gold Package</h3>
+      <select id="goldSelect" class="form-select mb-3"></select>
+      <h3>Payment Method</h3>
+      <div class="p-3 mb-3 border rounded bg-light">
+        <p><b>Bank Transfer</b></p>
+        <p><b>Bank:</b> Palmpay</p>
+        <p><b>Account Number:</b> 9153764600</p>
+        <p><b>Account Name:</b> Adekunle Solomon</p>
+      </div>
+      <button id="placeOrderGold" class="btn btn-success w-100 mb-2">Place Order</button>
+      <button id="iPaidGold" class="btn btn-info w-100 mb-2">I Have Paid</button>
+      <input type="file" id="proofUploadGold" class="form-control mb-2">
+      <p id="orderStatusGold" class="mt-3 text-success fw-bold"></p>
+    </div>
+  </div>
+
+<script>
+// --- CP Packages ---
+const cpPrices = [
+  { amount: 30, price: 400 }, { amount: 80, price: 1340 }, { amount: 420, price: 7200 },
+  { amount: 2400, price: 37000 }, { amount: 5000, price: 70500 }, { amount: 10800, price: 140530 },
+  { amount: 21600, price: 270000 }, { amount: 32400, price: 420350 }, { amount: 43200, price: 520000 }, { amount: 54000, price: 650500 }
+];
+const cpSelect = document.getElementById('cpSelect');
+cpSelect.innerHTML = cpPrices.map(cp => `<option value='${cp.amount}'>${cp.amount} CP - ₦${cp.price}</option>`).join('');
+
+// --- Gold Packages ---
+const goldPrices = [
+  { amount: 50, price: 1200 }, { amount: 150, price: 3500 }, { amount: 300, price: 6800 },
+  { amount: 600, price: 13000 }, { amount: 1200, price: 25000 }
+];
+const goldSelect = document.getElementById('goldSelect');
+goldSelect.innerHTML = goldPrices.map(g => `<option value='${g.amount}'>${g.amount} Gold - ₦${g.price}</option>`).join('');
+
+// --- Auth System ---
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const gameSelection = document.getElementById('gameSelection');
+const codmPage = document.getElementById('codmPage');
+const bloodstrikePage = document.getElementById('bloodstrikePage');
+
+document.getElementById('gotoSignup').addEventListener('click', e => { e.preventDefault(); loginForm.style.display='none'; signupForm.style.display='block'; });
+document.getElementById('gotoLogin').addEventListener('click', e => { e.preventDefault(); signupForm.style.display='none'; loginForm.style.display='block'; });
+
+document.getElementById('signupBtn').addEventListener('click', () => {
+  const u = document.getElementById('su_user').value.trim();
+  const p = document.getElementById('su_pass').value.trim();
+  if(!u || !p) return alert('Fill all fields');
+  localStorage.setItem('sureplug_user', JSON.stringify({username:u,password:p}));
+  alert('Signup successful! Login now.');
+  signupForm.style.display='none'; loginForm.style.display='block';
+});
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const u = document.getElementById('li_user').value.trim();
+  const p = document.getElementById('li_pass').value.trim();
+  const user = JSON.parse(localStorage.getItem('sureplug_user'));
+  if(user && user.username===u && user.password===p){
+    alert('Login successful!');
+    loginForm.style.display='none'; gameSelection.style.display='block';
+  } else alert('Wrong login details');
+});
+
+// --- Game Navigation ---
+document.getElementById('codmCard').addEventListener('click', () => { gameSelection.style.display='none'; codmPage.style.display='block'; });
+document.getElementById('bloodstrikeCard').addEventListener('click', () => { gameSelection.style.display='none'; bloodstrikePage.style.display='block'; });
+document.getElementById('backToGames1').addEventListener('click', () => { codmPage.style.display='none'; gameSelection.style.display='block'; });
+document.getElementById('backToGames2').addEventListener('click', () => { bloodstrikePage.style.display='none'; gameSelection.style.display='block'; });
+
+// --- Place Orders ---
+document.getElementById('placeOrderCP').addEventListener('click', () => {
+  const cpID = document.getElementById('cpPlayerID').value.trim();
+  const selectedCP = cpSelect.value;
+  alert(`Order Placed:\nCP: ${selectedCP} (Player ID: ${cpID})\nUpload proof of payment below.`);
+});
+document.getElementById('iPaidCP').addEventListener('click', () => {
+  const proofFile = document.getElementById('proofUploadCP').files[0];
+  if(!proofFile) return alert('Please upload proof of payment first.');
+  document.getElementById('orderStatusCP').innerText = 'Order Completed!\nYour CP has been delivered.';
+});
+document.getElementById('placeOrderGold').addEventListener('click', () => {
+  const bsUID = document.getElementById('bsUID').value.trim();
+  const selectedGold = goldSelect.value;
+  alert(`Order Placed:\nGold: ${selectedGold} (UID: ${bsUID})\nUpload proof of payment below.`);
+});
+document.getElementById('iPaidGold').addEventListener('click', () => {
+  const proofFile = document.getElementById('proofUploadGold').files[0];
+  if(!proofFile) return alert('Please upload proof of payment first.');
+  document.getElementById('orderStatusGold').innerText = 'Order Completed!\nYour Gold has been delivered.';
+});
+</script>
+</body>
+</html>
